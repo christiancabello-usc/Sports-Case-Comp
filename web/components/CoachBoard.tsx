@@ -214,7 +214,7 @@ export default function CoachBoard(props: Props) {
         </section>
         <section className="board-panel bench-panel">
           <div className={`reserve-area ${drag?.over === "bench" ? "zone-over" : ""}`} data-drop="bench">
-            <div className="panel-heading"><h3><Users/> Bench</h3>
+            <div className="panel-heading"><div><h3><Users/> Bench</h3><p className="panel-subtitle">Available substitutions</p></div>
               {active && (slots.includes(active) || injured.has(active))
                 ? <button className="zone-action" onClick={() => transfer(active, "bench")}>Move to bench</button>
                 : <span className="bench-count">{bench.length} available</span>}
@@ -228,7 +228,7 @@ export default function CoachBoard(props: Props) {
             </div>
           </div>
           <div data-drop="out" className={`injury-zone ${drag?.over === "out" ? "zone-over" : ""}`}>
-            <div className="panel-heading"><h3><ShieldPlus/> Out / injured</h3>
+            <div className="panel-heading"><div><h3><ShieldPlus/> Out / injured</h3><p className="panel-subtitle">Unavailable players</p></div>
               {active && !injured.has(active) ? <button className="zone-action" onClick={() => transfer(active,"out")}>Mark out</button>
                 : <span className="bench-count">{injured.size} out</span>}
             </div>
@@ -268,8 +268,8 @@ export default function CoachBoard(props: Props) {
               <div className="choice-names"><strong>{additions.join(" + ")}</strong>
                 <small>{slots.some(id => id && !lineup.includes(id)) && `For ${slots.filter(id => id && !lineup.includes(id)).join(" + ")} · `}
                   {option.evidenceStatus === "low_evidence" ? "Limited shared possessions" : option.noClearEdge ? "Within model uncertainty" : "Model projection"}</small></div>
-              <div className="substitution-advantage" aria-label={`Substitution Advantage ${formatSigned(option.substitutionAdvantage)} points per 100 possessions`}>
-                <small>Sub. advantage</small>
+              <div className={`substitution-advantage ${option.substitutionAdvantage < 0 ? "negative" : ""}`} aria-label={`Substitution Advantage ${formatSigned(option.substitutionAdvantage)} points per 100 possessions`}>
+                <small>Advantage · pts/100</small>
                 <b>{formatSigned(option.substitutionAdvantage)}</b>
               </div>
               <button className="quiet-button" aria-label={`Use ${additions.join(" and ")}`} onClick={() => { props.onApply(lineup); clearSelection(); }}>Use</button>

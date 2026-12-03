@@ -204,6 +204,7 @@ body {
 .panel-heading { min-height:53px; padding:4px 18px; border-bottom:1px solid #42546a66; }
 .panel-heading h3 { display:flex; align-items:center; gap:9px; font-size:24px; letter-spacing:.005em; }
 .panel-heading h3 svg { width:17px; height:17px; color:var(--cyan); }
+.panel-subtitle { margin-top:1px; color:#aebfd0; font-size:11px; line-height:1.1; }
 .bench-count { gap:5px; color:#b2c9dd; font-size:12px; font-weight:550; }
 .text-action { color:#d0dce8; padding-inline:4px; }
 .playing-floor {
@@ -246,7 +247,7 @@ body {
 .zone-over { box-shadow:inset 0 0 18px #68d3ff32; outline:2px solid var(--cyan); outline-offset:-2px; }
 .injury-zone { min-height:84px; border-top:1px solid #524146; background:linear-gradient(105deg,#30272d,#211f2a); }
 .injury-zone .panel-heading { min-height:36px; border:0; }
-.injury-zone h3 { font:650 14px var(--font-sans); }.injury-zone h3 svg { color:var(--orange); }
+.injury-zone h3 { font:650 14px var(--font-sans); }.injury-zone h3 svg { color:var(--orange); }.injury-zone .panel-subtitle { color:#c8b5ba; }
 .reserve-empty { color:#c7cbd5; font-size:12px; padding:4px 18px 10px; }
 .out-list { display:flex; overflow-x:auto; gap:8px; padding:0 12px 8px; }
 .out-player { display:flex; flex:none; align-items:center; gap:5px; min-height:44px; text-align:left; font-size:12px; }
@@ -305,6 +306,7 @@ body {
 .chem-center { width:min(46%,180px); border-color:#70d0db; background:#163842; }
 .chem-legend { display:flex; align-items:center; gap:8px; }.chem-legend span { width:24px; border-top:2px dashed #8fb5c2; }
 .substitution-advantage { margin-left:auto; display:grid; color:var(--cyan); font-family:var(--font-mono); text-align:right; white-space:nowrap; }
-.substitution-advantage small { color:#cedae8; font:600 10px var(--font-sans); letter-spacing:.04em; text-transform:uppercase; }
+.substitution-advantage.negative { color:var(--orange); }
+.substitution-advantage small { color:#fff; font:600 10px var(--font-sans); letter-spacing:.04em; text-transform:uppercase; }
 .substitution-advantage b { font-size:15px; }
 @media(max-width:500px){.rankings ol > li { display:grid; grid-template-columns:auto 1fr auto; } .rankings .substitution-advantage { grid-column:2; grid-row:2; justify-self:start; margin:0; text-align:left; }.rankings .quiet-button { grid-column:3; grid-row:2; }}

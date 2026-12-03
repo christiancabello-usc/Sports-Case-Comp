@@ -19,6 +19,7 @@ import { getTeamColors } from "../lib/teamColors";
 import type {
   DeepBreakdownProps,
   GameContext,
+  PairEvidenceDetail,
   SubstitutionOption,
 } from "../types/dashboard";
 import PlayerAvatar from "./PlayerAvatar";
@@ -37,6 +38,39 @@ function optionHeadline(option: SubstitutionOption): string {
     .map((p) => p.split(" ").slice(-1)[0] ?? p)
     .join(" + ");
   return `In: ${inNames} · Out: ${outNames}`;
+}
+
+function formatFlag(flag: string): string {
+  if (flag === "NO_CLEAR_EDGE") return "NO CLEAR EDGE";
+  return flag
+    .toLowerCase()
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function PairEvidenceRow({ pair }: { pair: PairEvidenceDetail }) {
+  const isThin = pair.possessions < 20;
+  return (
+    <div
+      className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
+        isThin
+          ? "border-arena-border-amber bg-amber-court/10"
+          : pair.involvesIncoming
+            ? "border-arena-border-cyan/60 bg-cyan-glow/10"
+            : "border-arena-border bg-arena-elevated/60"
+      }`}
+    >
+      <div className="min-w-0 truncate">
+        <span className="font-semibold text-ink-primary">
+          {pair.players[0].split(" ").slice(-1)[0]} + {pair.players[1].split(" ").slice(-1)[0]}
+        </span>
+      </div>
+      <span className={`shrink-0 tabular-nums font-bold ${isThin ? "text-amber-warm" : "text-ink-primary"}`}>
+        {pair.possessions.toLocaleString()} poss
+      </span>
+    </div>
+  );
 }
 
 export default function DeepBreakdown({
@@ -115,6 +149,8 @@ export default function DeepBreakdown({
 
   const scoutHeatmap = heatmaps[activeScoutId];
   const baseline = evaluation.baseline;
+  const newPairs = activeOption.supportingPossessions.pairDetails.filter((pair) => pair.involvesIncoming);
+  const existingPairs = activeOption.supportingPossessions.pairDetails.filter((pair) => !pair.involvesIncoming);
 
   // Compute 4 vertical capsule bar metrics relative to baseline / scale
   const offDelta = activeOption.projectedOffRating - baseline.projectedOffRating;
@@ -249,12 +285,16 @@ export default function DeepBreakdown({
                 {optionHeadline(activeOption)}
               </h3>
             </div>
-            <div className="text-right tabular-nums">
-              <div className="text-[11px] uppercase tracking-wider text-ink-muted">
+            <div className={`rounded-xl border px-3 py-2 text-right tabular-nums ${
+              activeOption.substitutionAdvantage < 0
+                ? "border-white/80 bg-arena-elevated/80 shadow-[0_0_18px_rgba(255,154,92,0.55)]"
+                : "border-cyan-soft/40 bg-cyan-glow/10 shadow-glow-cyan"
+            }`}>
+              <div className="text-[11px] uppercase tracking-wider text-white">
                 Substitution Advantage
               </div>
               <div
-                className={`text-2xl font-extrabold ${
+                className={`text-3xl font-extrabold ${
                   activeOption.substitutionAdvantage > 0
                     ? "text-cyan-soft"
                     : activeOption.substitutionAdvantage < 0
@@ -366,41 +406,15 @@ export default function DeepBreakdown({
             </span>
           </div>
 
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {activeOption.supportingPossessions.pairDetails.map((pair) => {
-              const isThin = pair.possessions < 20;
-              return (
-                <div
-                  key={pair.key}
-                  className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
-                    isThin
-                      ? "border-arena-border-amber bg-amber-court/10"
-                      : pair.involvesIncoming
-                        ? "border-arena-border-cyan/60 bg-cyan-glow/10"
-                        : "border-arena-border bg-arena-elevated/60"
-                  }`}
-                >
-                  <div className="min-w-0 truncate">
-                    <span className="font-semibold text-ink-primary">
-                      {pair.players[0].split(" ").slice(-1)[0]} +{" "}
-                      {pair.players[1].split(" ").slice(-1)[0]}
-                    </span>
-                    {pair.involvesIncoming && (
-                      <span className="ml-1.5 rounded bg-cyan-glow/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-cyan-soft">
-                        New Pair
-                      </span>
-                    )}
-                  </div>
-                  <span
-                    className={`shrink-0 tabular-nums font-bold ${
-                      isThin ? "text-amber-warm" : "text-ink-primary"
-                    }`}
-                  >
-                    {pair.possessions.toLocaleString()} poss
-                  </span>
-                </div>
-              );
-            })}
+          <div className="mt-4 space-y-4">
+            <div>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-cyan-soft">New pairs created by this substitution ({newPairs.length})</p>
+              <div className="grid gap-2 sm:grid-cols-2">{newPairs.map((pair) => <PairEvidenceRow key={pair.key} pair={pair} />)}</div>
+            </div>
+            <div>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-ink-muted">Existing pairs retained ({existingPairs.length})</p>
+              <div className="grid gap-2 sm:grid-cols-2">{existingPairs.map((pair) => <PairEvidenceRow key={pair.key} pair={pair} />)}</div>
+            </div>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-arena-border bg-arena-bg/60 px-3.5 py-2.5 text-xs text-ink-secondary">
@@ -418,7 +432,6 @@ export default function DeepBreakdown({
             )}
           </div>
           <div className="mt-3 space-y-1 text-[11px] leading-relaxed text-ink-muted">
-            <p><span className="font-semibold text-cyan-soft">New Pair</span> means the duo includes a player added in this substitution.</p>
             <p><span className="font-semibold text-ink-secondary">Min player exposure</span> is the lowest total modeled possession count of any one player in this five.</p>
           </div>
         </section>
@@ -522,7 +535,7 @@ export default function DeepBreakdown({
                                   : "bg-arena-elevated text-ink-secondary"
                               }`}
                             >
-                              {flag}
+                              {formatFlag(flag)}
                             </span>
                           ))
                         )}
