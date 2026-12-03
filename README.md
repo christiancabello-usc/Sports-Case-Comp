@@ -2,6 +2,10 @@
 
 USC Sports Data Analytics Competition submission: an interactive coaching decision tool that evaluates **1-to-5 player bench substitutions** by **Substitution Advantage** (proposed lineup Projected Net Rating minus active lineup Projected Net Rating, per 100 possessions) given the active teammates, opposing five, and game context.
 
+## Live Dashboard
+
+Open the public dashboard: **https://christiancabello-usc.github.io/Sports-Case-Comp/**
+
 ---
 
 ## Quick Start: Explore the Dashboard (Recommended for Teammates)
