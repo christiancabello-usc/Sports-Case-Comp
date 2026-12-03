@@ -14,6 +14,8 @@ export interface DashboardDataBundle {
   validation: ValidationReport;
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 async function fetchJsonArtifact<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(path, {
     signal,
@@ -32,11 +34,11 @@ export async function loadDashboardData(
   signal?: AbortSignal
 ): Promise<DashboardDataBundle> {
   const [model, rosters, heatmaps, moments, validation] = await Promise.all([
-    fetchJsonArtifact<ModelArtifact>("/data/model.json", signal),
-    fetchJsonArtifact<RostersArtifact>("/data/rosters.json", signal),
-    fetchJsonArtifact<HeatmapsArtifact>("/data/heatmaps.json", signal),
-    fetchJsonArtifact<MomentsArtifact>("/data/moments.json", signal),
-    fetchJsonArtifact<ValidationReport>("/data/validation.json", signal),
+    fetchJsonArtifact<ModelArtifact>(`${basePath}/data/model.json`, signal),
+    fetchJsonArtifact<RostersArtifact>(`${basePath}/data/rosters.json`, signal),
+    fetchJsonArtifact<HeatmapsArtifact>(`${basePath}/data/heatmaps.json`, signal),
+    fetchJsonArtifact<MomentsArtifact>(`${basePath}/data/moments.json`, signal),
+    fetchJsonArtifact<ValidationReport>(`${basePath}/data/validation.json`, signal),
   ]);
 
   return { model, rosters, heatmaps, moments, validation };
