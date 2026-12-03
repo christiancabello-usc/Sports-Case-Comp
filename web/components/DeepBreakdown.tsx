@@ -417,6 +417,10 @@ export default function DeepBreakdown({
               </span>
             )}
           </div>
+          <div className="mt-3 space-y-1 text-[11px] leading-relaxed text-ink-muted">
+            <p><span className="font-semibold text-cyan-soft">New Pair</span> means the duo includes a player added in this substitution.</p>
+            <p><span className="font-semibold text-ink-secondary">Min player exposure</span> is the lowest total modeled possession count of any one player in this five.</p>
+          </div>
         </section>
       </div>
 

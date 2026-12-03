@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import { ArrowDownUp, ArrowRight, ChevronDown, GripVertical, Activity, ShieldPlus, Pause, Swords, Layers, Plus, RotateCcw, SlidersHorizontal, Users } from "lucide-react";
+import { ArrowDownUp, ArrowRight, GripVertical, Activity, ShieldPlus, Pause, Swords, Layers, Plus, RotateCcw, SlidersHorizontal, Users } from "lucide-react";
 import type { Lineup5, RosterPlayer, SubstitutionEvaluationResult } from "../types/dashboard";
 
 import { getTeamColors } from "../lib/teamColors";
@@ -10,6 +10,10 @@ import type { TimeoutChoice } from "../lib/timeout";
 
 const positions = ["PG", "SG", "SF", "PF", "C"];
 const spots = [[50, 75], [20, 54], [80, 54], [31, 23], [69, 23]];
+
+function formatSigned(value: number): string {
+  return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
+}
 
 interface Props {
   team: string;
@@ -236,14 +240,15 @@ export default function CoachBoard(props: Props) {
               </button>)}</div>}
           </div>
         </section>
-      <details className="opponent-editor"><summary><Swords size={16}/><span>Opponent five <b>{opponent}</b></span><ChevronDown size={16}/></summary>
-        <div>{props.opponentFive.map((id, i) => <label key={i}>{positions[i]}
-          <select value={id} onChange={e => props.onOpponentChange(i, e.target.value)}>
-            <option value={id}>{id}</option>
-            {props.opponentRoster.filter(p => !props.opponentFive.includes(p.id)).map(p =>
-              <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select></label>)}</div>
-      </details>
+        <section className="opponent-editor" aria-label="Opponent five">
+          <div className="opponent-editor-heading"><Swords size={16}/><span>Opponent five <b>{opponent}</b></span></div>
+          <div className="opponent-editor-fields">{props.opponentFive.map((id, i) => <label key={i}>{positions[i]}
+            <select value={id} onChange={e => props.onOpponentChange(i, e.target.value)}>
+              <option value={id}>{id}</option>
+              {props.opponentRoster.filter(p => !props.opponentFive.includes(p.id)).map(p =>
+                <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select></label>)}</div>
+        </section>
       </div>
       <section className="timeout-analysis">
         <div className="analysis-header">
@@ -263,8 +268,10 @@ export default function CoachBoard(props: Props) {
               <div className="choice-names"><strong>{additions.join(" + ")}</strong>
                 <small>{slots.some(id => id && !lineup.includes(id)) && `For ${slots.filter(id => id && !lineup.includes(id)).join(" + ")} · `}
                   {option.evidenceStatus === "low_evidence" ? "Limited shared possessions" : option.noClearEdge ? "Within model uncertainty" : "Model projection"}</small></div>
-              <button className="chem-link" aria-label={`View chemistry for option ${index + 1}`} onClick={() => props.onSettings(option.id)}>Chemistry</button>
-              <b className="rating">{option.projectedNetRating > 0 ? "+" : ""}{option.projectedNetRating.toFixed(1)}</b>
+              <div className="substitution-advantage" aria-label={`Substitution Advantage ${formatSigned(option.substitutionAdvantage)} points per 100 possessions`}>
+                <small>Sub. advantage</small>
+                <b>{formatSigned(option.substitutionAdvantage)}</b>
+              </div>
               <button className="quiet-button" aria-label={`Use ${additions.join(" and ")}`} onClick={() => { props.onApply(lineup); clearSelection(); }}>Use</button>
             </li>)}</ol>
           </> : <p>Too few available reserves. Return a player to the bench or fill a position.</p>}
