@@ -31,8 +31,9 @@
    - Offline Python pipeline (`.venv` needed locally; `pandas`/`numpy`/`scikit-learn` not installed globally) → precomputed JSON artifacts → Next.js/React frontend deployed on **Vercel**.
    - Teammates are preparing the pitch deck in parallel.
 
-## 3. Settled Dashboard & Build Scope (Round 1 Decisions)
+## 3. Settled Dashboard & Build Scope (Implemented)
 
-- **Entry & Navigation:** Direct-to-Workbench landing (pre-loaded with a high-stakes curated 2025–2026 Decision Moment), with top tabs: `Decision Workbench`, `Historical Replay`, and `Model & Evidence`.
-- **Coverage:** All 30 `2025–2026` teams for custom scenario building + 4–6 curated marquee/Playoff Decision Moments with step-by-step replay and Win-Probability Leverage.
-- **Visual Direction (`design_inspo/`):** Dark arena glass UI with cyan (`Our Team / Compatibility Lift`) and amber (`Opponent / Caution / Low-Evidence`) accents, a 2.5D interactive tactical court (with per-player points/shot-zone heatmap when a player card is selected), and ranked glowing capsule option bars with explicit uncertainty/low-evidence warnings.
+- **Entry & Navigation:** Direct-to-Workbench landing (pre-loaded & pre-analyzed on a high-stakes 2026 Finals Game 5 Decision Moment), with 4 clean tabs: `Coach Court` (ultra-clean `<1 min` timeout board), `Deep Breakdown` (Off/Def/CI/WP audit), `Historical Replay`, and `Model & Evidence`.
+- **Coverage:** All 30 `2025–2026` teams (`32` auto-populated real game Decision Moments: `6` marquee Playoff/Play-In/Cup games + `26` compact team moments), plus collapsed `vs [OPP] Lineup (5)` and `Context / What-If` drawers.
+- **Coach Interaction:** Huge center-stage 2.5D half-court with 5 position-labeled drop sockets (`PG`, `SG`, `SF`, `PF`, `C`), Pointer-Event touch + mouse drag-and-drop with floating ghost card, 1-tap open-slot assignment, `Available` / `Injured · Out` toggles, `Analyze Compatibility` CTA returning Top 3 compatibility choices, and inline Court Shooting Heatmap + compact Shot Profile strip on click.
+- **Visual Direction (`design_inspo/`):** Dark arena glass UI with cyan (`Our Team / Compatibility Lift`) and amber (`Opponent / Caution / Low-Evidence`) accents, real NBA player headshots (`nbaId` extracted from `2025–2026` CSV with offline `JerseyBadge` fallback), and glowing capsule bars.

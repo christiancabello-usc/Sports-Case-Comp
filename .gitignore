@@ -1,6 +1,7 @@
-# Large source datasets
+# Large source datasets & intermediate pipeline cache
 *.csv
 *.zip
+pipeline/_cache/
 
 # Python environments & caches
 .venv/
@@ -11,6 +12,7 @@ __pycache__/
 
 # Node / Next.js frontend
 node_modules/
+*.tsbuildinfo
 .next/
 out/
 .vercel/
